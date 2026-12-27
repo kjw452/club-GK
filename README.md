@@ -17,12 +17,12 @@
 
 | 파일 | 고정 직링 | 현재 버전 |
 | --- | --- | --- |
-| 📱 폰 앱 (APK) | https://github.com/kjw452/club-GK/releases/latest/download/club-grand-koleos-app.apk | v1.1.8 |
+| 📱 폰 앱 (APK) | https://github.com/kjw452/club-GK/releases/latest/download/club-grand-koleos-app.apk | v1.1.9 |
 | ⌚ 갤럭시 워치 앱 (APK) | https://github.com/kjw452/club-GK/releases/latest/download/club-grand-koleos-watch.apk | v1.1.2 |
-| 📖 설명서 (HTML · 오프라인) | https://github.com/kjw452/club-GK/releases/latest/download/club-grand-koleos-manual.html | v1.1.8 |
-| 📦 전체 배포 묶음 (ZIP) | https://github.com/kjw452/club-GK/releases/latest/download/club-grand-koleos-release.zip | v1.1.8 |
+| 📖 설명서 (HTML · 오프라인) | https://github.com/kjw452/club-GK/releases/latest/download/club-grand-koleos-manual.html | v1.1.9 |
+| 📦 전체 배포 묶음 (ZIP) | https://github.com/kjw452/club-GK/releases/latest/download/club-grand-koleos-release.zip | v1.1.9 |
 
-> ✨ **v1.1.8: 앱 내 자동 업데이트 실기기 검증 릴리즈** — 앱 처음 실행 시 로딩(인트로) 화면이 끝나고 홈이 열린 직후 매회 자동 업데이트 확인(실행당 1회 · 6시간 쿨다운 해제)이 시작됩니다. `설정 → 앱 업데이트 → 지금 확인`(수동) · `새 버전 자동 확인`(기본 켜짐)으로 최신 버전을 확인하고, 진행률 표시(취소 가능)로 내려받아 SHA-256 검증 후 Android 시스템 설치 확인창으로 이어집니다. 마지막 ‘설치’ 버튼 1회는 직접 누릅니다. ‘이 버전 건너뛰기’로 고른 버전은 다시 알리지 않습니다.
+> ✨ **v1.1.9: 라이트 모드 폰에서 다이얼로그가 흰 배경 + 흰 글씨로 안 보이던 문제 긴급 수정** — 시스템 라이트/다크 모드와 무관하게 `알림 기록` · `앱 기록` · 업데이트 안내 · PIN 입력 · 차계부 입력 등 모든 다이얼로그와 포인트 컬러 · 상단 헤더 꾸미기 · 공조 실행 설정 창이 항상 어두운 배경(`#151F2B`) + 밝은 글씨(`#F6F9FF`) + 민트 포인트 버튼(`#4DE8C2`)으로 표시됩니다. 앱 테마를 다크 고정(`Theme.MaterialComponents.NoActionBar`)으로 바꾸고 `alertDialogTheme` · `dialogTheme` · `bottomSheetDialogTheme` 를 다크 테마로 못 박았으며, `AlertDialog.Builder` 29곳 전부를 공통 헬퍼 `Ui.alertDialog(ctx)` 로 통일했습니다. 워치 v1.1.2 · 권한 7개 변경 없음.
 
 > 💡 다운로드 주소가 깨지지 않도록 릴리즈 자산 이름은 영문으로 올립니다.
 > `release.zip` 안에는 `클럽 그랑콜레오스 앱.apk`, `클럽 그랑콜레오스 워치.apk`, `클럽 그랑콜레오스 설명서.html`, `설치 및 배포 안내.txt`, `SHA256 체크섬.txt` 가 **한글 파일 이름 그대로** 들어 있습니다.
@@ -39,6 +39,7 @@
 - **갤럭시 워치(Wear OS) 동반 앱** — 블루투스로만 폰과 연결, 원형 콕핏 UI, 0.9초 길게 눌러 시동, 문 잠금/해제 · 공조 · 환기 · 새로고침
 - **진행 표시 3종** — 과정 보기 + 미니 바 / 플로팅 전용 / 알림 전용, 자동화가 끝나면 원래 화면으로 자동 복귀
 - **앱 내 업데이트** — `설정 → 앱 업데이트`의 `지금 확인` · `새 버전 자동 확인`(기본 켜짐 · 앱 처음 실행 시 로딩 화면 이후 매회 자동 확인 — 실행당 1회 · 6시간 쿨다운 해제) · `릴리즈 페이지 열기`. 새 버전이 있으면 ‘새 버전 vX.Y.Z가 있습니다’ + 릴리즈 노트 요약 + `지금 업데이트` · `나중에` · `이 버전 건너뛰기`를 띄우고, 내려받은 APK는 SHA-256을 대조해 다르면 설치를 막고 파일을 삭제합니다
+- **다이얼로그 다크 테마 고정 (v1.1.9)** — 라이트/다크 모드 설정과 무관하게 모든 다이얼로그 · 목록 · 입력창 · 버튼이 어두운 배경(#151F2B) + 밝은 글씨 + 민트 포인트 버튼으로 표시됩니다
 - **기록 · 진단** — 알림 기록 · 앱 기록 · 순정앱 화면 버튼 스캔
 
 ---
@@ -80,14 +81,14 @@
 
 ---
 
-## 🔐 SHA-256 체크섬 (v1.1.8 · 워치 v1.1.2)
+## 🔐 SHA-256 체크섬 (v1.1.9 · 워치 v1.1.2)
 
 | 파일 (릴리즈 자산) | 버전 | 크기 (바이트) | SHA-256 |
 | --- | --- | ---: | --- |
-| `club-grand-koleos-app.apk` | v1.1.8 (versionCode 29) | 17,950,813 | `6ef4c7f1777ddb6fd637151a7f2b07ddf20bd6261295ba72b26cf4a7268a12f8` |
+| `club-grand-koleos-app.apk` | v1.1.9 (versionCode 30) | 17,955,315 | `73208cc1d91fce0bcec7403e5fc7c8da797b1d0bb98778c95304eaa116989c44` |
 | `club-grand-koleos-watch.apk` | v1.1.2 (versionCode 23) | 3,803,291 | `0bcc5c980a7ef362afa25c704fa0340cbd95134564b7714155dc9a8bc59a9d91` |
-| `club-grand-koleos-manual.html` | v1.1.8 | 682,925 | `306fc77d197dd369425bb891fe575186b96de508d77c4616b912a2d5829ba56a` |
-| `club-grand-koleos-release.zip` | v1.1.8 | 20,700,314 | `e6a462944c99eea5bb466107d3ca310d12e7381ff7a0b36290d22e0efb20e368` |
+| `club-grand-koleos-manual.html` | v1.1.9 | 686,643 | `a20eff94f08ceec33b5028443f1544617178b5852658f4d5b37e6e94aeea2ae3` |
+| `club-grand-koleos-release.zip` | v1.1.9 | 20,703,283 | `c1c222f7a702d55010f4fba0fcf52b99eee05e6b82e7f4f7a97fb4e14e92bf9e` |
 
 - 패키지명: `com.yeonwoo.koleoslink` (폰 · 워치 동일)
 - 서명 인증서 SHA-256 지문: `37A6:D6:A1:7B:2A:CD:6C:AD:64:5D:E1:FD:D1:60:28:3E:16:38:7B:BF:74:5F:5F:15:B7:8D:43:C0:73:8F:7D`
