@@ -17,10 +17,12 @@
 
 | 파일 | 고정 직링 | 현재 버전 |
 | --- | --- | --- |
-| 📱 폰 앱 (APK) | https://github.com/kjw452/club-GK/releases/latest/download/club-grand-koleos-app.apk | v1.1.6 |
+| 📱 폰 앱 (APK) | https://github.com/kjw452/club-GK/releases/latest/download/club-grand-koleos-app.apk | v1.1.7 |
 | ⌚ 갤럭시 워치 앱 (APK) | https://github.com/kjw452/club-GK/releases/latest/download/club-grand-koleos-watch.apk | v1.1.2 |
-| 📖 설명서 (HTML · 오프라인) | https://github.com/kjw452/club-GK/releases/latest/download/club-grand-koleos-manual.html | v1.1.6 |
-| 📦 전체 배포 묶음 (ZIP) | https://github.com/kjw452/club-GK/releases/latest/download/club-grand-koleos-release.zip | v1.1.6 |
+| 📖 설명서 (HTML · 오프라인) | https://github.com/kjw452/club-GK/releases/latest/download/club-grand-koleos-manual.html | v1.1.7 |
+| 📦 전체 배포 묶음 (ZIP) | https://github.com/kjw452/club-GK/releases/latest/download/club-grand-koleos-release.zip | v1.1.7 |
+
+> ✨ **v1.1.7부터 앱 안에서 바로 업데이트할 수 있습니다** — `설정 → 앱 업데이트 → 지금 확인` 또는 `새 버전 자동 확인`(기본 켜짐 · 앱을 열 때 6시간에 한 번)으로 최신 버전을 확인하고, 진행률 표시(취소 가능)로 내려받아 SHA-256 검증 후 Android 시스템 설치 확인창으로 이어집니다. 마지막 ‘설치’ 버튼 1회는 직접 누릅니다.
 
 > 💡 다운로드 주소가 깨지지 않도록 릴리즈 자산 이름은 영문으로 올립니다.
 > `release.zip` 안에는 `클럽 그랑콜레오스 앱.apk`, `클럽 그랑콜레오스 워치.apk`, `클럽 그랑콜레오스 설명서.html`, `설치 및 배포 안내.txt`, `SHA256 체크섬.txt` 가 **한글 파일 이름 그대로** 들어 있습니다.
@@ -36,14 +38,22 @@
 - **꾸미기** — 테마 3종(유리 블루 · 네온 콕핏 · 올블랙), 홈 차량 쇼룸 11색, 홈 화면 위젯 3종(4×2 · 4×1 · 1×1), 상단 헤더 커스터마이저(문구 · 폰트 21종 · 크기 · 자간 · 장평 · 행간 · 굵기 · 기울기 · 투명도 · 글자별 포인트 색상)
 - **갤럭시 워치(Wear OS) 동반 앱** — 블루투스로만 폰과 연결, 원형 콕핏 UI, 0.9초 길게 눌러 시동, 문 잠금/해제 · 공조 · 환기 · 새로고침
 - **진행 표시 3종** — 과정 보기 + 미니 바 / 플로팅 전용 / 알림 전용, 자동화가 끝나면 원래 화면으로 자동 복귀
+- **앱 내 업데이트** — `설정 → 앱 업데이트`의 `지금 확인` · `새 버전 자동 확인`(기본 켜짐 · 앱을 열 때 6시간에 한 번) · `릴리즈 페이지 열기`. 새 버전이 있으면 ‘새 버전 vX.Y.Z가 있습니다’ + 릴리즈 노트 요약 + `지금 업데이트` · `나중에` · `이 버전 건너뛰기`를 띄우고, 내려받은 APK는 SHA-256을 대조해 다르면 설치를 막고 파일을 삭제합니다
 - **기록 · 진단** — 알림 기록 · 앱 기록 · 순정앱 화면 버튼 스캔
 
 ---
 
-## 🔒 개인정보 · 권한 — INTERNET 권한 0개, 100% 로컬 동작
+## 🔒 개인정보 · 권한 — INTERNET 권한은 업데이트 전용
 
-- **INTERNET 권한 0개** — 앱에 인터넷 권한을 아예 선언하지 않았습니다. 회원가입 · 광고 · 통계 · Q&A 등 **외부 서버가 없고**, 차량 상태 · 차계부 · PIN 모두 폰 안에서만 저장 · 동작합니다.
-- 워치 앱도 **블루투스(Wearable Data Layer)로만** 폰과 주고받으며 인터넷 권한이 0개입니다.
+- **이 앱의 `INTERNET` 권한은 오직 `kjw452/club-GK` 최신 버전 확인·다운로드에만 사용되며, 차량 정보·주행 기록·로그는 외부로 전송되지 않습니다.**
+  - 허용 URL은 **딱 2개(HTTPS만)** 이며, 평문 HTTP · 다른 도메인 · 쿼리/본문이 붙은 요청은 앱이 차단합니다.
+    1. 최신 릴리즈 메타 확인 — `https://api.github.com/repos/kjw452/club-GK/releases/latest`
+    2. APK 다운로드 — `https://github.com/kjw452/club-GK/releases/latest/download/club-grand-koleos-app.apk`
+  - 리다이렉트는 GitHub 표준 릴리즈 CDN(`objects.githubusercontent.com` · `release-assets.githubusercontent.com` · `github-releases.githubusercontent.com`)만 따라갑니다.
+  - 요청 헤더는 표준 `Accept`(`application/vnd.github+json`) · `User-Agent`(`ClubGrandKoleos/버전`)뿐이며, 쿠키 · 인증 · 식별자 · 차량 정보 · 주행 기록 · 로그를 싣지 않습니다.
+- **`REQUEST_INSTALL_PACKAGES` (알 수 없는 앱 설치)** — 다운로드한 업데이트 APK를 Android 시스템 설치 확인창에 넘길 때만 사용합니다. 마지막 ‘설치’ 버튼 1회는 직접 누릅니다. 공개되는 공유 경로는 앱 내부 `cacheDir/updates/` 하나뿐입니다(FileProvider, `exported=false`).
+- 회원가입 · 광고 · 통계 · Q&A 등 **외부 서버가 없고**, 차량 상태 · 차계부 · PIN 모두 폰 안에서만 저장 · 동작합니다.
+- 워치 앱도 **블루투스(Wearable Data Layer)로만** 폰과 주고받으며 `INTERNET` 권한이 0개입니다.
 - 접근성 서비스는 순정 **My Renault(`com.myrsm.android`)** 화면만 읽고 누르도록 안드로이드 OS가 제한하며, 다른 앱 화면은 읽지 않습니다.
 - 원격제어 PIN(4자리)은 Android Keystore로 암호화해 폰 안에만 저장되고, 로그 · 알림에는 `보안 인증 처리 중`으로만 남습니다.
 - 화면 전체를 가리는 오버레이를 쓰지 않습니다(기본은 높이 56dp 미니 상태 바, 알림 전용 모드 선택 가능).
@@ -63,19 +73,21 @@
    - ※ 삼성 갤럭시 Android 13~15에서 접근성 스위치가 회색이면 `설정 → 앱 → 클럽 그랑콜레오스 → ⋮ → 제한된 설정 허용`을 먼저 한 번 켜 주세요.
 3. **(선택) 갤럭시 워치** — '갤럭시 워치 앱 (APK)' 설치 → 폰 앱 `설정 → 갤럭시 워치 연동`에서 마스터 스위치를 켜고 **원터치 5단계 마법사**로 연결합니다.
 4. **설명서** — 화면 그림까지 담긴 '설명서 (HTML)' 고정 직링을 브라우저로 열어 보세요. 인터넷 연결 없이 열리는 단일 오프라인 파일입니다.
-5. **업데이트** — 앱을 삭제하지 말고 새 APK를 받아 **그대로 덮어 설치**하면 됩니다.
+5. **업데이트 (v1.1.7부터 앱 안에서)** — 앱을 열면 `새 버전 자동 확인`(기본 켜짐 · 6시간에 한 번)이 `kjw452/club-GK` 최신 릴리즈를 조용히 확인해 새 버전이 있을 때만 알려 줍니다. `설정 → 앱 업데이트 → 지금 확인`으로 언제든 직접 확인할 수 있고, `지금 업데이트`를 누르면 앱 안에서 내려받아(SHA-256 검증) 시스템 설치 확인창이 열립니다.
+   - `알 수 없는 앱 설치` 권한이 꺼져 있으면 설정 화면으로 안내하고, 다녀오면 받아 둔 파일로 설치 확인창을 이어서 엽니다.
+   - 수동 업데이트도 그대로 됩니다 — 앱을 삭제하지 말고 새 APK를 받아 **그대로 덮어 설치**하면 됩니다.
    - 같은 제작자 서명 키(`37A6:D6:A1…8F:7D`)라 **기존 설치본 위에 그대로 덮어 설치 가능**하며, 설정과 워치 페어링이 유지됩니다.
 
 ---
 
-## 🔐 SHA-256 체크섬 (v1.1.6 · 워치 v1.1.2)
+## 🔐 SHA-256 체크섬 (v1.1.7 · 워치 v1.1.2)
 
 | 파일 (릴리즈 자산) | 버전 | 크기 (바이트) | SHA-256 |
 | --- | --- | ---: | --- |
-| `club-grand-koleos-app.apk` | v1.1.6 (versionCode 27) | 17,912,882 | `b6198aeb324da99390448f55708cb86cac29d724087b03a987c8bb137aeaf5ce` |
+| `club-grand-koleos-app.apk` | v1.1.7 (versionCode 28) | 17,949,681 | `76b7a584006afa33ed5b9d47da70ecd907798d2300c4492e21343a8fba8d2333` |
 | `club-grand-koleos-watch.apk` | v1.1.2 (versionCode 23) | 3,803,291 | `0bcc5c980a7ef362afa25c704fa0340cbd95134564b7714155dc9a8bc59a9d91` |
-| `club-grand-koleos-manual.html` | v1.1.6 | 674,019 | `11fc665d90fae6fc5b70ad85d6071eb215b7a14b1ac3adbaf398912fa49e2a5d` |
-| `club-grand-koleos-release.zip` | v1.1.6 | 20,661,868 | `b120f8056d5dca711fb104445f1046fca1751ae8f7430f526524962ff474081e` |
+| `club-grand-koleos-manual.html` | v1.1.7 | 679,989 | `78cada3610a83133cba3c3bbbabf6a139fd45fc845c4ebbdd946a55c550578aa` |
+| `club-grand-koleos-release.zip` | v1.1.7 | 20,697,992 | `ee2cd5ebc496d7ea2fe13e7e03b9079a39fc917cc2d24e10927f2a6c9c396de0` |
 
 - 패키지명: `com.yeonwoo.koleoslink` (폰 · 워치 동일)
 - 서명 인증서 SHA-256 지문: `37A6:D6:A1:7B:2A:CD:6C:AD:64:5D:E1:FD:D1:60:28:3E:16:38:7B:BF:74:5F:5F:15:B7:8D:43:C0:73:8F:7D`
