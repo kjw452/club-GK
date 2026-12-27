@@ -17,12 +17,12 @@
 
 | 파일 | 고정 직링 | 현재 버전 |
 | --- | --- | --- |
-| 📱 폰 앱 (APK) | https://github.com/kjw452/club-GK/releases/latest/download/club-grand-koleos-app.apk | v1.1.9 |
+| 📱 폰 앱 (APK) | https://github.com/kjw452/club-GK/releases/latest/download/club-grand-koleos-app.apk | v1.1.10 |
 | ⌚ 갤럭시 워치 앱 (APK) | https://github.com/kjw452/club-GK/releases/latest/download/club-grand-koleos-watch.apk | v1.1.2 |
-| 📖 설명서 (HTML · 오프라인) | https://github.com/kjw452/club-GK/releases/latest/download/club-grand-koleos-manual.html | v1.1.9 |
-| 📦 전체 배포 묶음 (ZIP) | https://github.com/kjw452/club-GK/releases/latest/download/club-grand-koleos-release.zip | v1.1.9 |
+| 📖 설명서 (HTML · 오프라인) | https://github.com/kjw452/club-GK/releases/latest/download/club-grand-koleos-manual.html | v1.1.10 |
+| 📦 전체 배포 묶음 (ZIP) | https://github.com/kjw452/club-GK/releases/latest/download/club-grand-koleos-release.zip | v1.1.10 |
 
-> ✨ **v1.1.9: 라이트 모드 폰에서 다이얼로그가 흰 배경 + 흰 글씨로 안 보이던 문제 긴급 수정** — 시스템 라이트/다크 모드와 무관하게 `알림 기록` · `앱 기록` · 업데이트 안내 · PIN 입력 · 차계부 입력 등 모든 다이얼로그와 포인트 컬러 · 상단 헤더 꾸미기 · 공조 실행 설정 창이 항상 어두운 배경(`#151F2B`) + 밝은 글씨(`#F6F9FF`) + 민트 포인트 버튼(`#4DE8C2`)으로 표시됩니다. 앱 테마를 다크 고정(`Theme.MaterialComponents.NoActionBar`)으로 바꾸고 `alertDialogTheme` · `dialogTheme` · `bottomSheetDialogTheme` 를 다크 테마로 못 박았으며, `AlertDialog.Builder` 29곳 전부를 공통 헬퍼 `Ui.alertDialog(ctx)` 로 통일했습니다. 워치 v1.1.2 · 권한 7개 변경 없음.
+> ✨ **v1.1.10: 오프닝 인트로 5색 로장주 번호판 합성 · 앱 기록 복사/공유 자동 마스킹 · 설정 화면 간결화 · 진행 표시 기본값 플로팅 전용** — ① `intro_white · grey · black · yellow · purple` 인트로 영상 앞범퍼에 홈과 같은 `GRAND ◇ KOLEOS` 로장주 번호판을 자동차가 보이는 동안만 원근 합성하고, 검정 로고 카드(GRAND KOLEOS CLUB) 화면에는 번호판 잔상이 남지 않습니다. ② 설정 → 기록·진단 → `앱 기록` 복사·공유 시 **주유소 상호·결제 금액은 `주유소*** ***원`**, **워치 블루투스 기기명 뒷자리 코드 `(4HRB)` 는 `(****)`** 로 자동 마스킹됩니다(화면 표시·원본 파일은 그대로, 타임스탬프·태그·명령 성공/실패·`[DUMP]` viewId 등 진단 정보 유지). ③ 설정 화면 간결화 — 원터치 설정 마법사는 6단계를 모두 완료하면 맨 위 큰 카드가 숨겨지고(미완료가 생기면 자동 재표시), 설정 하단 **`사용 설명서 · 설정 마법사`** 팝업에서 마법사 다시 열기 · 설치/접근성 도움말(Play 프로텍트 · 제한된 설정 허용) · 전체 설명서 열기 · 워치 연동 마법사 · 워치 설치 안내를 엽니다. ④ 진행 표시 방식 기본값을 **플로팅 전용**으로 변경(이미 저장된 값은 그대로 유지). 워치 v1.1.2 · 권한 7개 변경 없음.
 
 > 💡 다운로드 주소가 깨지지 않도록 릴리즈 자산 이름은 영문으로 올립니다.
 > `release.zip` 안에는 `클럽 그랑콜레오스 앱.apk`, `클럽 그랑콜레오스 워치.apk`, `클럽 그랑콜레오스 설명서.html`, `설치 및 배포 안내.txt`, `SHA256 체크섬.txt` 가 **한글 파일 이름 그대로** 들어 있습니다.
@@ -36,11 +36,12 @@
 - **차량 상태** — 주행 가능 거리 · 연료 잔량 · 4바퀴 타이어 공기압/온도 · 실내 온도 · 배터리 전압 · 문 잠금/창문 상태, 운전 내역 최근 기록과 평균 연비, 직관 탑뷰
 - **차계부** — 주유 관련 문자(체크카드 선승인 · 출금정정 패턴)에서 주유만 골라 날짜 · 금액 · 가맹점을 폰 안에만 저장합니다. 계좌번호 · 잔액은 저장하지 않습니다.
 - **꾸미기** — 테마 3종(유리 블루 · 네온 콕핏 · 올블랙), 홈 차량 쇼룸 11색, 홈 화면 위젯 3종(4×2 · 4×1 · 1×1), 상단 헤더 커스터마이저(문구 · 폰트 21종 · 크기 · 자간 · 장평 · 행간 · 굵기 · 기울기 · 투명도 · 글자별 포인트 색상)
+- **설정 화면 간결화 (v1.1.10)** — 완료한 원터치 설정 마법사 카드는 자동으로 숨기고, 하단 `사용 설명서 · 설정 마법사` 팝업으로 마법사 다시 열기 · 설치/접근성 도움말 · 전체 설명서 · 워치 안내를 한곳에서 엽니다
 - **갤럭시 워치(Wear OS) 동반 앱** — 블루투스로만 폰과 연결, 원형 콕핏 UI, 0.9초 길게 눌러 시동, 문 잠금/해제 · 공조 · 환기 · 새로고침
-- **진행 표시 3종** — 과정 보기 + 미니 바 / 플로팅 전용 / 알림 전용, 자동화가 끝나면 원래 화면으로 자동 복귀
+- **진행 표시 3종** — 플로팅 전용(**v1.1.10 기본값** · 11색 로봇 스캔 로딩 + 실시간 HUD) / 과정 보기 + 미니 바 / 알림 전용, 자동화가 끝나면 원래 화면으로 자동 복귀
 - **앱 내 업데이트** — `설정 → 앱 업데이트`의 `지금 확인` · `새 버전 자동 확인`(기본 켜짐 · 앱 처음 실행 시 로딩 화면 이후 매회 자동 확인 — 실행당 1회 · 6시간 쿨다운 해제) · `릴리즈 페이지 열기`. 새 버전이 있으면 ‘새 버전 vX.Y.Z가 있습니다’ + 릴리즈 노트 요약 + `지금 업데이트` · `나중에` · `이 버전 건너뛰기`를 띄우고, 내려받은 APK는 SHA-256을 대조해 다르면 설치를 막고 파일을 삭제합니다
 - **다이얼로그 다크 테마 고정 (v1.1.9)** — 라이트/다크 모드 설정과 무관하게 모든 다이얼로그 · 목록 · 입력창 · 버튼이 어두운 배경(#151F2B) + 밝은 글씨 + 민트 포인트 버튼으로 표시됩니다
-- **기록 · 진단** — 알림 기록 · 앱 기록 · 순정앱 화면 버튼 스캔
+- **기록 · 진단** — 알림 기록 · 앱 기록(복사·공유 시 주유소 상호·금액·워치 식별 코드 자동 마스킹, v1.1.10) · 순정앱 화면 버튼 스캔
 
 ---
 
@@ -108,14 +109,14 @@
 
 ---
 
-## 🔐 SHA-256 체크섬 (v1.1.9 · 워치 v1.1.2)
+## 🔐 SHA-256 체크섬 (v1.1.10 · 워치 v1.1.2)
 
 | 파일 (릴리즈 자산) | 버전 | 크기 (바이트) | SHA-256 |
 | --- | --- | ---: | --- |
-| `club-grand-koleos-app.apk` | v1.1.9 (versionCode 30) | 17,955,315 | `73208cc1d91fce0bcec7403e5fc7c8da797b1d0bb98778c95304eaa116989c44` |
+| `club-grand-koleos-app.apk` | v1.1.10 (versionCode 31) | 17,854,163 | `f3df7728a431cc70b4fbf0a3f30aab58aaee8aade41166d008dad5ff338328f4` |
 | `club-grand-koleos-watch.apk` | v1.1.2 (versionCode 23) | 3,803,291 | `0bcc5c980a7ef362afa25c704fa0340cbd95134564b7714155dc9a8bc59a9d91` |
-| `club-grand-koleos-manual.html` | v1.1.9 | 696,928 | `f576a9a0334417bafe939c87f75ef3bfbc2d697d73bba60601e673f224967408` |
-| `club-grand-koleos-release.zip` | v1.1.9 | 20,706,349 | `2ec862cddb62a09e5593988157afe1175391f5288ead0b8b96b6ae8e845b3228` |
+| `club-grand-koleos-manual.html` | v1.1.10 | 702,448 | `1ede6dbe282a66f8cb84fc0034e895fcb28cc8739d6b09d33528bb9bae0dc82c` |
+| `club-grand-koleos-release.zip` | v1.1.10 | 20,607,921 | `74f3d263dc5ad9b20ce29063e6996c96fea9be20bb262fd2edc4016a249d031b` |
 
 - 패키지명: `com.yeonwoo.koleoslink` (폰 · 워치 동일)
 - 서명 인증서 SHA-256 지문: `37A6:D6:A1:7B:2A:CD:6C:AD:64:5D:E1:FD:D1:60:28:3E:16:38:7B:BF:74:5F:5F:15:B7:8D:43:C0:73:8F:7D`
