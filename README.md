@@ -117,10 +117,10 @@
 
 | 파일 (릴리즈 자산) | 버전 | 크기 (바이트) | SHA-256 |
 | --- | --- | ---: | --- |
-| `club-grand-koleos-app.apk` | v2.0.0 (versionCode 34) | 18,017,203 | `bd301f97dafc389812d4efaa1a44ff35505753ab44be604236421d906092759d` |
+| `club-grand-koleos-app.apk` | v2.0.0 (versionCode 34) | 18,017,187 | `9d181d6e612e83a4ecf384187978d99a32166853a4eed18f2465e053dd0490dd` |
 | `club-grand-koleos-watch.apk` | v1.1.2 (versionCode 23) | 3,803,291 | `0bcc5c980a7ef362afa25c704fa0340cbd95134564b7714155dc9a8bc59a9d91` |
-| `club-grand-koleos-manual.html` | v2.0.0 | 737,974 | `294ccd1a92e7d61ff12e4e3e64b87ec5d95dd56a1cd05dc63ecc64a91a7b616f` |
-| `club-grand-koleos-release.zip` | v2.0.0 | 20,782,075 | `5545f3d202041aaa8d28da80a62d71286f2dda10f239b5eb1b84d81228c83e1d` |
+| `club-grand-koleos-manual.html` | v2.0.0 | 737,981 | `b6535be69404f635cf52b922d256239aa1a6585e21dfce8439af7f5492ed0d32` |
+| `club-grand-koleos-release.zip` | v2.0.0 | 20,782,031 | `7e5bbb1a3d04a80190bff7a78cd7a89ead7172aae371d09ce0caa29c8499bf65` |
 
 - 패키지명: `com.yeonwoo.koleoslink` (폰 · 워치 동일)
 - 서명 인증서 SHA-256 지문: `37A6:D6:A1:7B:2A:CD:6C:AD:64:5D:E1:FD:D1:60:28:3E:16:38:7B:BF:74:5F:5F:15:B7:8D:43:C0:73:8F:7D`
